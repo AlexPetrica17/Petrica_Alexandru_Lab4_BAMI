@@ -1,0 +1,41 @@
+﻿@model Petrica_Alexandru_Lab4.DurationPredictionModel.ModelInput
+@{
+    ViewData["Title"] = "Duration Prediction";
+}
+
+<h2>Estimate Trip Duration using ML.NET</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Duration">
+            <div class="form-group">
+                <label asp-for="Passenger_count" class="control-label">Number of Passengers</label>
+                <input asp-for="Passenger_count" type="number" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Trip_distance" class="control-label">Distance (miles)</label>
+                <input asp-for="Trip_distance" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Payment_type" class="control-label">Payment Method</label>
+                <select asp-for="Payment_type" class="form-control">
+                    <option value="CSH">Cash</option>
+                    <option value="CRD">Credit</option>
+                </select>
+            </div>
+            <br />
+            <input type="submit" value="Estimate Duration" class="btn btn-primary" />
+        </form>
+    </div>
+
+    <div class="col-md-offset-2 col-md-4">
+        @if (ViewBag.Duration != null)
+        {
+            <div class="alert alert-info">
+                <h1>Result</h1>
+                <h2>Estimated Time: @Math.Round(ViewBag.Duration / 60, 2) minutes</h2>
+                <p>(@ViewBag.Duration seconds)</p>
+            </div>
+        }
+    </div>
+</div>
